@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eman Hashmi — Software Engineering Student</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0F2340;
+    --navy-deep:#0A1830;
+    --paper:#EEF2F4;
+    --paper-2:#FFFFFF;
+    --ink:#12202E;
+    --cyan:#2FB4C6;
+    --cyan-soft:#DFF3F4;
+    --amber:#EF9F35;
+    --slate:#5C6B7A;
+    --line-on-navy:rgba(255,255,255,0.14);
+    --line-on-paper:rgba(15,35,64,0.12);
+    --mono:'IBM Plex Mono', ui-monospace, monospace;
+    --sans:'Inter', system-ui, sans-serif;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  body{
+    margin:0;
+    font-family:var(--sans);
+    color:var(--ink);
+    background:var(--paper);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+
+  :focus-visible{
+    outline:2px solid var(--amber);
+    outline-offset:3px;
+  }
+
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(238,242,244,0.9);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line-on-paper);
+  }
+  .nav-inner{
+    max-width:1080px;
+    margin:0 auto;
+    padding:16px 28px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .nav-mark{
+    font-family:var(--mono);
+    font-weight:600;
+    font-size:14px;
+    letter-spacing:0.04em;
+    color:var(--navy);
+    text-decoration:none;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .nav-mark .dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--cyan);
+    box-shadow:0 0 0 3px var(--cyan-soft);
+  }
+  .nav-links{
+    display:flex;
+    gap:28px;
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+  .nav-links a{
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    text-decoration:none;
+    color:var(--slate);
+    transition:color .15s ease;
+  }
+  .nav-links a:hover{color:var(--navy);}
+  .nav-toggle{display:none;}
+  @media (max-width:720px){
+    .nav-links{
+      position:fixed;
+      top:57px;left:0;right:0;
+      background:var(--paper-2);
+      flex-direction:column;
+      gap:0;
+      border-bottom:1px solid var(--line-on-paper);
+      max-height:0;
+      overflow:hidden;
+      transition:max-height .25s ease;
+    }
+    .nav-links.open{max-height:400px;}
+    .nav-links a{
+      padding:14px 28px;
+      border-top:1px solid var(--line-on-paper);
+    }
+    .nav-toggle{
+      display:block;
+      background:none;
+      border:1px solid var(--line-on-paper);
+      border-radius:6px;
+      padding:8px 10px;
+      font-family:var(--mono);
+      font-size:12px;
+      cursor:pointer;
+      color:var(--navy);
+    }
+  }
+
+  /* ---------- SHEET LABEL (structural device) ---------- */
+  .sheet-label{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--cyan);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .sheet-label::before{
+    content:"";
+    width:22px;height:1px;
+    background:var(--cyan);
+  }
+  .sheet-label.on-paper{color:#1a8a97;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:
+      linear-gradient(var(--line-on-navy) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-on-navy) 1px, transparent 1px),
+      var(--navy);
+    background-size:40px 40px, 40px 40px, auto;
+    color:#fff;
+    position:relative;
+    overflow:hidden;
+    padding:120px 0 96px;
+    border-bottom:1px solid var(--line-on-navy);
+  }
+  .hero::before, .hero::after{
+    content:"";
+    position:absolute;
+    width:26px;height:26px;
+    border:1px solid rgba(255,255,255,0.35);
+  }
+  .hero::before{top:28px;left:28px;border-right:none;border-bottom:none;}
+  .hero::after{bottom:28px;right:28px;border-left:none;border-top:none;}
+  .hero-inner{position:relative;z-index:2;}
+  .hero-annot{
+    font-family:var(--mono);
+    font-size:11.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:rgba(255,255,255,0.55);
+    display:flex;
+    gap:24px;
+    flex-wrap:wrap;
+    margin-bottom:36px;
+  }
+  .hero-annot span{white-space:nowrap;}
+  .hero h1{
+    font-family:var(--mono);
+    font-weight:700;
+    font-size:clamp(40px, 7vw, 76px);
+    line-height:1.02;
+    letter-spacing:-0.01em;
+    margin:0 0 18px;
+  }
+  .hero h1 .accent{color:var(--cyan);}
+  .hero .role{
+    font-family:var(--sans);
+    font-weight:600;
+    font-size:clamp(18px,2.4vw,24px);
+    color:rgba(255,255,255,0.9);
+    margin:0 0 20px;
+  }
+  .hero p.lede{
+    max-width:560px;
+    font-size:16.5px;
+    line-height:1.7;
+    color:rgba(255,255,255,0.72);
+    margin:0 0 36px;
+  }
+  .hero-cta{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    font-family:var(--mono);
+    font-size:13px;
+    letter-spacing:0.04em;
+    text-decoration:none;
+    padding:13px 22px;
+    border-radius:3px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:transform .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .btn-primary{
+    background:var(--amber);
+    color:var(--navy-deep);
+    font-weight:600;
+    border:1px solid var(--amber);
+  }
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{
+    background:transparent;
+    color:#fff;
+    border:1px solid rgba(255,255,255,0.35);
+  }
+  .btn-ghost:hover{border-color:#fff; transform:translateY(-2px);}
+
+  /* ---------- SECTION SCAFFOLD ---------- */
+  section{padding:88px 0;}
+  section.tight{padding-top:0;}
+  h2.section-title{
+    font-family:var(--mono);
+    font-weight:600;
+    font-size:clamp(26px,3.6vw,36px);
+    letter-spacing:-0.01em;
+    margin:0 0 14px;
+    color:var(--navy);
+  }
+  .section-intro{
+    max-width:620px;
+    font-size:16px;
+    line-height:1.75;
+    color:var(--slate);
+    margin:0 0 48px;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:48px;
+    align-items:start;
+  }
+  .about-card{
+    background:var(--paper-2);
+    border:1px solid var(--line-on-paper);
+    border-left:3px solid var(--cyan);
+    border-radius:4px;
+    padding:28px 30px;
+    font-size:16px;
+    line-height:1.8;
+    color:var(--ink);
+  }
+  .about-stats{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1px;
+    background:var(--line-on-paper);
+    border:1px solid var(--line-on-paper);
+    border-radius:4px;
+    overflow:hidden;
+  }
+  .stat{
+    background:var(--paper-2);
+    padding:22px 20px;
+  }
+  .stat .num{
+    font-family:var(--mono);
+    font-weight:700;
+    font-size:26px;
+    color:var(--navy);
+    display:block;
+  }
+  .stat .label{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--slate);
+    display:block;
+    margin-top:6px;
+  }
+  @media (max-width:760px){
+    .about-grid{grid-template-columns:1fr;}
+  }
+
+  /* ---------- EDUCATION / EXPERIENCE TIMELINE ---------- */
+  .timeline{
+    position:relative;
+    padding-left:32px;
+    border-left:2px solid var(--line-on-paper);
+  }
+  .t-item{
+    position:relative;
+    padding-bottom:44px;
+  }
+  .t-item:last-child{padding-bottom:0;}
+  .t-item::before{
+    content:"";
+    position:absolute;
+    left:-38px;
+    top:4px;
+    width:12px;height:12px;
+    background:var(--paper-2);
+    border:2px solid var(--cyan);
+    border-radius:50%;
+  }
+  .t-head{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:10px;
+    align-items:baseline;
+    margin-bottom:6px;
+  }
+  .t-title{
+    font-family:var(--mono);
+    font-weight:600;
+    font-size:18px;
+    color:var(--navy);
+  }
+  .t-place{
+    font-size:13.5px;
+    color:var(--slate);
+    font-family:var(--mono);
+  }
+  .t-sub{
+    font-size:14.5px;
+    color:var(--slate);
+    font-style:italic;
+    margin-bottom:10px;
+  }
+  .t-item ul{
+    margin:0;
+    padding-left:18px;
+    color:var(--ink);
+    font-size:15px;
+    line-height:1.7;
+  }
+  .t-item li{margin-bottom:5px;}
+
+  /* ---------- PROJECTS ---------- */
+  .projects-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:28px;
+  }
+  @media (max-width:800px){
+    .projects-grid{grid-template-columns:1fr;}
+  }
+  .proj-card{
+    background:var(--paper-2);
+    border:1px solid var(--line-on-paper);
+    border-radius:6px;
+    padding:28px;
+    display:flex;
+    flex-direction:column;
+  }
+  .proj-tag{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--cyan);
+    margin-bottom:10px;
+  }
+  .proj-card h3{
+    font-family:var(--mono);
+    font-size:19px;
+    margin:0 0 10px;
+    color:var(--navy);
+  }
+  .proj-card p{
+    font-size:14.5px;
+    line-height:1.7;
+    color:var(--slate);
+    margin:0 0 16px;
+  }
+  .proj-link{
+    margin-top:auto;
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--navy);
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    border-bottom:1px solid var(--navy);
+    width:max-content;
+    padding-bottom:2px;
+  }
+  .proj-link:hover{color:var(--cyan); border-color:var(--cyan);}
+
+  /* signature: tic tac toe */
+  .ttt-card{
+    grid-column:1 / -1;
+    background:
+      linear-gradient(var(--line-on-paper) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-on-paper) 1px, transparent 1px),
+      var(--paper-2);
+    background-size:24px 24px, 24px 24px, auto;
+    border:1px solid var(--line-on-paper);
+    border-radius:6px;
+    padding:32px;
+    display:grid;
+    grid-template-columns:1fr 300px;
+    gap:32px;
+    align-items:center;
+  }
+  @media (max-width:760px){
+    .ttt-card{grid-template-columns:1fr; }
+  }
+  .ttt-copy p{font-size:14.5px; line-height:1.75; color:var(--slate); margin:0 0 18px;}
+  .ttt-status{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--navy);
+    background:var(--cyan-soft);
+    border:1px solid rgba(47,180,198,0.3);
+    padding:10px 14px;
+    border-radius:4px;
+    margin-bottom:16px;
+    min-height:20px;
+  }
+  .ttt-reset{
+    font-family:var(--mono);
+    font-size:12.5px;
+    background:transparent;
+    border:1px solid var(--line-on-paper);
+    color:var(--navy);
+    padding:9px 16px;
+    border-radius:4px;
+    cursor:pointer;
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .ttt-reset:hover{border-color:var(--cyan); background:var(--cyan-soft);}
+  .ttt-board{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    grid-template-rows:repeat(3,1fr);
+    gap:2px;
+    background:var(--navy);
+    border:2px solid var(--navy);
+    border-radius:4px;
+    aspect-ratio:1/1;
+    width:100%;
+    max-width:280px;
+    margin:0 auto;
+    overflow:hidden;
+  }
+  .ttt-cell{
+    background:var(--paper-2);
+    border:none;
+    font-family:var(--mono);
+    font-size:clamp(28px,6vw,40px);
+    font-weight:700;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--navy);
+    transition:background .12s ease;
+    aspect-ratio:1/1;
+  }
+  .ttt-cell:hover:not(:disabled){background:var(--cyan-soft);}
+  .ttt-cell:disabled{cursor:default;}
+  .ttt-cell.x{color:var(--navy);}
+  .ttt-cell.o{color:var(--amber);}
+
+  /* ---------- SKILLS DATASHEET ---------- */
+  .datasheet{
+    border:1px solid var(--line-on-paper);
+    border-radius:6px;
+    overflow:hidden;
+    background:var(--paper-2);
+  }
+  .ds-row{
+    display:grid;
+    grid-template-columns:220px 1fr;
+    border-top:1px solid var(--line-on-paper);
+  }
+  .ds-row:first-child{border-top:none;}
+  .ds-key{
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    color:var(--slate);
+    background:var(--paper);
+    padding:18px 20px;
+    border-right:1px solid var(--line-on-paper);
+  }
+  .ds-val{
+    padding:18px 22px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .chip{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--navy);
+    background:var(--cyan-soft);
+    border:1px solid rgba(47,180,198,0.35);
+    padding:6px 12px;
+    border-radius:20px;
+  }
+  @media (max-width:640px){
+    .ds-row{grid-template-columns:1fr;}
+    .ds-key{border-right:none; border-bottom:1px solid var(--line-on-paper);}
+  }
+
+  /* ---------- COMPETENCIES ---------- */
+  .comp-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:2px;
+    background:var(--line-on-paper);
+    border:1px solid var(--line-on-paper);
+    border-radius:6px;
+    overflow:hidden;
+  }
+  @media (max-width:640px){.comp-grid{grid-template-columns:1fr;}}
+  .comp-item{
+    background:var(--paper-2);
+    padding:26px 26px;
+  }
+  .comp-item h4{
+    font-family:var(--mono);
+    font-size:15px;
+    color:var(--navy);
+    margin:0 0 8px;
+  }
+  .comp-item p{
+    font-size:14px;
+    line-height:1.7;
+    color:var(--slate);
+    margin:0;
+  }
+
+  /* ---------- CERTIFICATIONS ---------- */
+  .cert-list{
+    list-style:none;
+    margin:0;padding:0;
+    display:grid;
+    gap:1px;
+    background:var(--line-on-paper);
+    border:1px solid var(--line-on-paper);
+    border-radius:6px;
+    overflow:hidden;
+  }
+  .cert-list li{
+    background:var(--paper-2);
+    padding:16px 22px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    font-size:14.5px;
+  }
+  .cert-list li::before{
+    content:"✓";
+    font-family:var(--mono);
+    color:var(--cyan);
+    font-weight:700;
+    flex-shrink:0;
+  }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  .footer{
+    background:var(--navy);
+    color:#fff;
+    padding:88px 0 40px;
+  }
+  .footer .sheet-label{color:var(--amber);}
+  .footer .sheet-label::before{background:var(--amber);}
+  .footer h2{
+    font-family:var(--mono);
+    font-size:clamp(28px,4vw,42px);
+    margin:0 0 18px;
+  }
+  .footer p{
+    color:rgba(255,255,255,0.65);
+    font-size:16px;
+    line-height:1.7;
+    max-width:520px;
+    margin:0 0 34px;
+  }
+  .contact-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:16px;
+    margin-bottom:64px;
+  }
+  .footer-bottom{
+    border-top:1px solid var(--line-on-navy);
+    padding-top:24px;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:12px;
+    font-family:var(--mono);
+    font-size:12px;
+    color:rgba(255,255,255,0.45);
+    letter-spacing:0.04em;
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-mark"><span class="dot"></span>EMAN HASHMI</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">MENU</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-inner">
+    <div class="hero-annot">
+      <span>SHEET&nbsp;00 / COVER</span>
+      <span>REV&nbsp;1.0</span>
+      <span>DRAWN&nbsp;BY: E. HASHMI</span>
+      <span>STATUS: SEEKING INTERNSHIP</span>
+    </div>
+    <h1>Eman<br>Hash<span class="accent">mi</span>.</h1>
+    <p class="role">Software Engineering Student</p>
+    <p class="lede">I turn ambiguous ideas into structured, buildable software — from requirements specifications to working C++ programs. Currently looking for an internship where I can build things that matter.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects →</a>
+      <a href="#contact" class="btn btn-ghost">Get In Touch</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sheet-label on-paper">SHEET 01 / PROFILE</div>
+    <h2 class="section-title">About</h2>
+    <p class="section-intro">The short version: a 4th-semester Software Engineering student who's as comfortable writing a requirements document as she is leading 100+ new students through orientation week.</p>
+    <div class="about-grid">
+      <div class="about-card">
+        Software Engineering student with a strong foundation in C++ programming, object-oriented design, and software requirements analysis, combined with hands-on leadership experience as a University Orientation Leader. Skilled in problem-solving, team collaboration, and client engagement, with a genuine interest in technology and communication. Actively seeking an internship opportunity to apply academic knowledge and interpersonal skills in a professional, hands-on environment.
+      </div>
+      <div class="about-stats">
+        <div class="stat"><span class="num">3.71</span><span class="label">CGPA</span></div>
+        <div class="stat"><span class="num">2028</span><span class="label">Expected Grad</span></div>
+        <div class="stat"><span class="num">100+</span><span class="label">Students Guided</span></div>
+        <div class="stat"><span class="num">4th</span><span class="label">Semester</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="sheet-label on-paper">SHEET 02 / EDUCATION</div>
+    <h2 class="section-title">Education</h2>
+    <div class="timeline">
+      <div class="t-item">
+        <div class="t-head">
+          <span class="t-title">BS Software Engineering</span>
+          <span class="t-place">Lahore, Pakistan</span>
+        </div>
+        <div class="t-sub">University of Management and Technology — 4th Semester, Ongoing · CGPA 3.71 · Expected Graduation 2028</div>
+        <ul>
+          <li>Relevant coursework: OOP, Data Structures &amp; Algorithms, DBMS, Software Requirements Engineering</li>
+        </ul>
+      </div>
+      <div class="t-item">
+        <div class="t-head">
+          <span class="t-title">Intermediate in Computer Science</span>
+          <span class="t-place">Lahore, Pakistan</span>
+        </div>
+        <div class="t-sub">Lahore College for Women University</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sheet-label on-paper">SHEET 03 / EXPERIENCE</div>
+    <h2 class="section-title">Experience</h2>
+    <div class="timeline">
+      <div class="t-item">
+        <div class="t-head">
+          <span class="t-title">Orientation Leader</span>
+          <span class="t-place">University of Management and Technology</span>
+        </div>
+        <ul>
+          <li>Guided incoming students through campus life, academics, and university resources following completion of first semester</li>
+          <li>Developed strong interpersonal, communication, and teamwork skills while supporting new students in settling into university life</li>
+          <li>Collaborated with fellow orientation leaders and university staff to plan and deliver orientation activities</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sheet-label on-paper">SHEET 04 / PROJECTS</div>
+    <h2 class="section-title">Projects</h2>
+    <p class="section-intro">Two projects, two sides of software engineering: writing the spec, then writing the code.</p>
+    <div class="projects-grid">
+      <div class="proj-card">
+        <div class="proj-tag">Software Engineering Project</div>
+        <h3>AutoAid Pakistan — SRS</h3>
+        <p>Developed a complete Software Requirements Specification document for AutoAid Pakistan, applying core software engineering principles and requirement elicitation techniques to turn a vague idea into structured, buildable documentation.</p>
+        <a href="#" class="proj-link">View LinkedIn post →</a>
+      </div>
+      <div class="proj-card">
+        <div class="proj-tag">Programming Fundamentals Project</div>
+        <h3>Tic Tac Toe — C++</h3>
+        <p>Built a console-based Tic Tac Toe game in C++, applying object-oriented programming concepts, loops, and logic building. Play a live browser version of the same idea below →</p>
+        <a href="#ttt" class="proj-link">Play it below ↓</a>
+      </div>
+
+      <div class="ttt-card" id="ttt">
+        <div class="ttt-copy">
+          <div class="proj-tag">Signature build — live from the C++ project above</div>
+          <h3 style="margin-bottom:14px;">Play against the logic</h3>
+          <p>The console game from my Programming Fundamentals course, rebuilt for the browser. Same win-checking logic, same game loop — just with a blueprint instead of a terminal. You're X, the engine is O.</p>
+          <div class="ttt-status" id="tttStatus" role="status" aria-live="polite">Your move — pick a cell.</div>
+          <button class="ttt-reset" id="tttReset">↺ Reset board</button>
+        </div>
+        <div class="ttt-board" id="tttBoard"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sheet-label on-paper">SHEET 05 / TECHNICAL SPECIFICATION</div>
+    <h2 class="section-title">Skills</h2>
+    <div class="datasheet">
+      <div class="ds-row">
+        <div class="ds-key">Programming</div>
+        <div class="ds-val">
+          <span class="chip">C++</span>
+          <span class="chip">Object-Oriented Programming</span>
+          <span class="chip">Data Structures &amp; Algorithms</span>
+        </div>
+      </div>
+      <div class="ds-row">
+        <div class="ds-key">Software Engineering</div>
+        <div class="ds-val">
+          <span class="chip">Requirements Engineering — Basic</span>
+          <span class="chip">Problem Solving</span>
+        </div>
+      </div>
+      <div class="ds-row">
+        <div class="ds-key">Databases</div>
+        <div class="ds-val">
+          <span class="chip">DBMS — Basic</span>
+        </div>
+      </div>
+      <div class="ds-row">
+        <div class="ds-key">Tools</div>
+        <div class="ds-val">
+          <span class="chip">MS Word</span>
+          <span class="chip">HTML — Basic</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sheet-label on-paper">SHEET 06 / CORE COMPETENCIES</div>
+    <h2 class="section-title">Professional Skills</h2>
+    <div class="comp-grid">
+      <div class="comp-item">
+        <h4>Communication &amp; Stakeholder Engagement</h4>
+        <p>Confident presenting ideas and liaising with clients and teams.</p>
+      </div>
+      <div class="comp-item">
+        <h4>Requirements Elicitation &amp; Analysis</h4>
+        <p>Translating user needs into clear, structured documentation — like the AutoAid Pakistan SRS.</p>
+      </div>
+      <div class="comp-item">
+        <h4>Leadership &amp; Team Collaboration</h4>
+        <p>Guided 100+ incoming students as an Orientation Leader, demonstrating initiative and people management.</p>
+      </div>
+      <div class="comp-item">
+        <h4>Time Management &amp; Adaptability</h4>
+        <p>Balancing coursework, projects, and leadership commitments while quickly picking up new tools and concepts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sheet-label on-paper">SHEET 07 / CERTIFICATIONS &amp; ACTIVITIES</div>
+    <h2 class="section-title">Certifications &amp; Activities</h2>
+    <ul class="cert-list">
+      <li>Orientation Leader — University of Management and Technology (UMT)</li>
+      <li>Art of Negotiation — Workshop Certificate of Participation</li>
+      <li>Volunteer / Charity Work — Orphanage Welfare Initiative (Certified)</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="footer" id="contact">
+  <div class="wrap">
+    <div class="sheet-label">SHEET 08 / CONTACT</div>
+    <h2>Let's build something.</h2>
+    <p>Open to internship opportunities in software engineering — happy to talk about requirements engineering, C++, or where I'm headed next.</p>
+    <div class="contact-row">
+      <a href="mailto:youremail@example.com" class="btn btn-primary">✉ Email Me</a>
+      <a href="#" class="btn btn-ghost">LinkedIn ↗</a>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EMAN HASHMI</span>
+      <span>LAHORE, PAKISTAN</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // mobile nav
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  // Tic Tac Toe — X is player, O is engine
+  const boardEl = document.getElementById('tttBoard');
+  const statusEl = document.getElementById('tttStatus');
+  const resetBtn = document.getElementById('tttReset');
+  let board, gameOver;
+
+  const WIN_LINES = [
+    [0,1,2],[3,4,5],[6,7,8],
+    [0,3,6],[1,4,7],[2,5,8],
+    [0,4,8],[2,4,6]
+  ];
+
+  function checkWinner(b){
+    for(const line of WIN_LINES){
+      const [a,c,d] = line;
+      if(b[a] && b[a]===b[c] && b[a]===b[d]) return b[a];
+    }
+    if(b.every(v => v)) return 'draw';
+    return null;
+  }
+
+  function bestMoveForO(b){
+    // try win
+    for(let i=0;i<9;i++){
+      if(!b[i]){
+        b[i]='O';
+        if(checkWinner(b)==='O'){ b[i]=null; return i; }
+        b[i]=null;
+      }
+    }
+    // block X
+    for(let i=0;i<9;i++){
+      if(!b[i]){
+        b[i]='X';
+        if(checkWinner(b)==='X'){ b[i]=null; return i; }
+        b[i]=null;
+      }
+    }
+    // take center
+    if(!b[4]) return 4;
+    // take a corner
+    const corners = [0,2,6,8].filter(i => !b[i]);
+    if(corners.length) return corners[Math.floor(Math.random()*corners.length)];
+    // take any side
+    const sides = [1,3,5,7].filter(i => !b[i]);
+    if(sides.length) return sides[Math.floor(Math.random()*sides.length)];
+    return null;
+  }
+
+  function render(){
+    boardEl.innerHTML = '';
+    board.forEach((v,i) => {
+      const btn = document.createElement('button');
+      btn.className = 'ttt-cell' + (v ? (' ' + v.toLowerCase()) : '');
+      btn.textContent = v || '';
+      btn.disabled = !!v || gameOver;
+      btn.setAttribute('aria-label', 'Cell ' + (i+1) + (v ? (', ' + v) : ', empty'));
+      btn.addEventListener('click', () => playerMove(i));
+      boardEl.appendChild(btn);
+    });
+  }
+
+  function playerMove(i){
+    if(board[i] || gameOver) return;
+    board[i] = 'X';
+    let result = checkWinner(board);
+    if(result){ endGame(result); return; }
+    render();
+    statusEl.textContent = "Engine is thinking...";
+    setTimeout(() => {
+      const move = bestMoveForO(board);
+      if(move !== null) board[move] = 'O';
+      result = checkWinner(board);
+      if(result){ endGame(result); return; }
+      statusEl.textContent = "Your move — pick a cell.";
+      render();
+    }, 350);
+  }
+
+  function endGame(result){
+    gameOver = true;
+    if(result === 'X') statusEl.textContent = "You win! Nicely played. ↺ to go again.";
+    else if(result === 'O') statusEl.textContent = "Engine wins this round. ↺ to try again.";
+    else statusEl.textContent = "Draw — clean logic on both sides. ↺ to replay.";
+    render();
+  }
+
+  function newGame(){
+    board = Array(9).fill(null);
+    gameOver = false;
+    statusEl.textContent = "Your move — pick a cell.";
+    render();
+  }
+
+  resetBtn.addEventListener('click', newGame);
+  newGame();
+</script>
+
+</body>
+</html>
